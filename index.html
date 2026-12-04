@@ -25,10 +25,12 @@ html,body,#mapa{height:100%;margin:0;background:#1aa7c6}
 .egg i{position:absolute;left:44px;top:3px;font:800 15px/1 system-ui;font-style:normal;background:#ff4fa3;color:#fff;padding:5px 8px;border-radius:6px;border:2px solid #fff;white-space:nowrap;box-shadow:0 1px 5px #000a}
 .egg.start i{background:#ffb300;color:#000;left:50px}.egg.fin i{background:#7b2cff;left:50px}
 .ruta-egg{animation:marcha 1.2s linear infinite}
+.pin.V{background:#7048e8;font-size:14px;line-height:19px}
 .pin.H{background:#0b7285;border-radius:50%;font-size:14px;line-height:19px}
-.pin.H.v-libre{box-shadow:0 0 0 4px #2f9e44,0 1px 6px #0009}
-.pin.H.v-vigilado{box-shadow:0 0 0 4px #e03131,0 1px 6px #0009}
-.pin.H.v-incierto{box-shadow:0 0 0 4px #868e96,0 1px 6px #0009}
+.pin.v-libre{box-shadow:0 0 0 4px #2f9e44,0 1px 6px #0009}
+.pin.v-vigilado{box-shadow:0 0 0 4px #e03131,0 1px 6px #0009}
+.pin.v-bajo{box-shadow:0 0 0 4px #f59f00,0 1px 6px #0009}
+.pin.v-incierto{box-shadow:0 0 0 4px #868e96,0 1px 6px #0009}
 </style></head><body><div id="mapa"></div>
 <script src="leaflet/leaflet.js"></script>
 <script src="pines.js"></script>
@@ -45,22 +47,22 @@ map.fitBounds(b);
 
 // ===== Pines de revistas de estilo (arrastrables, se guardan en el navegador) =====
 let pines=PINES_INICIALES;
-try{const g=localStorage.getItem('pinesLeonida'); if(g){pines=JSON.parse(g); PINES_INICIALES.forEach(p=>{if(p.v>=2&&!pines.some(q=>q.id===p.id))pines.push(p);});}}catch(e){}
+try{const g=localStorage.getItem('pinesLeonida'); if(g){pines=JSON.parse(g); PINES_INICIALES.forEach(p=>{if(p.v>=2&&!pines.some(q=>q.id===p.id))pines.push(p);});PINES_INICIALES.forEach(p=>{const q=pines.find(r=>r.id===p.id);if(q&&p.vig&&p.info){q.vig=p.vig;q.info=p.info;}});}}catch(e){}
 const guardar=()=>{try{localStorage.setItem('pinesLeonida',JSON.stringify(pines));}catch(e){}};
-const capa={L:L.layerGroup().addTo(map),J:L.layerGroup().addTo(map),M:L.layerGroup().addTo(map),N:L.layerGroup().addTo(map),E:L.layerGroup().addTo(map),H:L.layerGroup().addTo(map)};
+const capa={L:L.layerGroup().addTo(map),J:L.layerGroup().addTo(map),M:L.layerGroup().addTo(map),N:L.layerGroup().addTo(map),E:L.layerGroup().addTo(map),H:L.layerGroup().addTo(map),V:L.layerGroup().addTo(map)};
 let rutaEgg=null;
 const puntosRuta=()=>pines.filter(p=>p.p==='E').sort((a,b)=>(a.num==='F'?99:a.num)-(b.num==='F'?99:b.num)).map(aLatLng);
 const marcas=new Map();
-const CAT={L:'Lucía revista estilo peinado maquillaje',J:'Jason revista estilo peinado barba bigote',M:'misión secreto easter egg',N:'narcóticos droga laboratorio metanfetamina marihuana trampa kitty litter',H:'helicóptero helicópteros helipuerto helipad aeronave vuelo techo azotea agua vigilancia',E:'easter egg portal vice city volver al tiempo torre subestación LPL tommy vercetti ruta'};
+const CAT={L:'Lucía revista estilo peinado maquillaje',J:'Jason revista estilo peinado barba bigote',M:'misión secreto easter egg',N:'narcóticos droga laboratorio metanfetamina marihuana trampa kitty litter',V:'coche auto vehículo destacado único standout robar registrar Moses',H:'helicóptero helicópteros helipuerto helipad aeronave vuelo techo azotea agua vigilancia',E:'easter egg portal vice city volver al tiempo torre subestación LPL tommy vercetti ruta'};
 const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const aLatLng=p=>map.unproject([p.x,p.y],ZN);
 function dibujar(){
-  capa.L.clearLayers();capa.J.clearLayers();capa.M.clearLayers();capa.N.clearLayers();capa.E.clearLayers();capa.H.clearLayers();marcas.clear();
+  capa.L.clearLayers();capa.J.clearLayers();capa.M.clearLayers();capa.N.clearLayers();capa.E.clearLayers();capa.H.clearLayers();capa.V.clearLayers();marcas.clear();
   pines.forEach(p=>{
-    const ic=p.p==='E'?L.divIcon({className:'',html:`<div class="egg${p.num===0?' start':''}${p.num==='F'?' fin':''}${p.dudosa?' dudosa':''}"><b>${p.num===0?'★':p.num==='F'?'⚡':p.num}</b><i>${p.chip||''}</i></div>`,iconSize:[40,40],iconAnchor:[20,20]}):L.divIcon({className:'',html:`<div class="pin ${p.p}${p.p==='H'?' v-'+p.vig:''}${p.dudosa?' dudosa':''}">${p.p==='N'?'💊':p.p==='H'?'🚁':p.p}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
+    const ic=p.p==='E'?L.divIcon({className:'',html:`<div class="egg${p.num===0?' start':''}${p.num==='F'?' fin':''}${p.dudosa?' dudosa':''}"><b>${p.num===0?'★':p.num==='F'?'⚡':p.num}</b><i>${p.chip||''}</i></div>`,iconSize:[40,40],iconAnchor:[20,20]}):L.divIcon({className:'',html:`<div class="pin ${p.p}${p.vig?' v-'+p.vig:''}${p.dudosa?' dudosa':''}">${p.p==='N'?'💊':p.p==='H'?'🚁':p.p==='V'?'🚗':p.p}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
     const m=L.marker(aLatLng(p),{icon:ic,draggable:true,title:p.n,zIndexOffset:p.p==='E'?1000:0}).addTo(capa[p.p]);
     const html=()=>{const d=document.createElement('div');d.className='pop';
-      d.innerHTML=`${p.info?'<div style="max-width:250px;margin-bottom:6px">'+(p.vig?'<b>Vigilancia: '+({libre:'sin vigilancia',vigilado:'vigilado',incierto:'no indicada'}[p.vig])+'</b><br>':'')+p.info+'</div>':''}<input type="text" value="${p.n.replace(/"/g,'&quot;')}"><br><label><input type="checkbox" ${p.dudosa?'':'checked'}> Ubicación confirmada</label><br><button>Borrar pin</button>`;
+      d.innerHTML=`${p.info?'<div style="max-width:250px;margin-bottom:6px">'+(p.vig?'<b>Vigilancia: '+({libre:'sin vigilancia (confirmado)',bajo:'baja (sin guardias reportados)',vigilado:'vigilado',incierto:'no confirmado'}[p.vig])+'</b><br>':'')+p.info+'</div>':''}<input type="text" value="${p.n.replace(/"/g,'&quot;')}"><br><label><input type="checkbox" ${p.dudosa?'':'checked'}> Ubicación confirmada</label><br><button>Borrar pin</button>`;
       d.querySelector('input[type=text]').onchange=e=>{p.n=e.target.value;guardar();};
       d.querySelector('input[type=checkbox]').onchange=e=>{p.dudosa=!e.target.checked;guardar();dibujar();};
       d.querySelector('button').onclick=()=>{pines=pines.filter(q=>q!==p);guardar();dibujar();};
@@ -73,12 +75,13 @@ function dibujar(){
 dibujar();
 const ctl=L.control({position:'topright'});
 ctl.onAdd=()=>{const d=L.DomUtil.create('div','panel');L.DomEvent.disableClickPropagation(d);
-  d.innerHTML=`<b>Revistas de estilo</b><br><label><input type="checkbox" id="vL" checked> <span style="color:#e0247a">●</span> Lucía</label><br><label><input type="checkbox" id="vJ" checked> <span style="color:#1f5fd6">●</span> Jason</label><br><br><label><input type="checkbox" id="vM" checked> <span style="color:#e8590c">●</span> Misiones / secretos</label><br><label><input type="checkbox" id="vN" checked> <span style="color:#2f9e44">■</span> Narcóticos</label><br><label><input type="checkbox" id="vE" checked> <span style="color:#e5002b">●</span> Portal Vice City</label> <button id="bEgg">Ir al inicio</button><br><small><b>Orden:</b> D·D·•·A·•·A·A·A·•·W·D·W</small><br><label><input type="checkbox" id="vH" checked> 🚁 Helicópteros</label><br><small>Anillo <span style="color:#2f9e44">verde</span>: sin vigilancia · <span style="color:#e03131">rojo</span>: vigilado · <span style="color:#868e96">gris</span>: no indicado</small><br><input id="q" type="search" placeholder="Buscar por nombre o categoría"><div id="res"></div><small>Borde amarillo = por confirmar<br>Arrastra para corregir</small><br><button id="bCopiar">Copiar coordenadas</button> <button id="bNuevo">+ Pin</button>`;
+  d.innerHTML=`<b>Revistas de estilo</b><br><label><input type="checkbox" id="vL" checked> <span style="color:#e0247a">●</span> Lucía</label><br><label><input type="checkbox" id="vJ" checked> <span style="color:#1f5fd6">●</span> Jason</label><br><br><label><input type="checkbox" id="vM" checked> <span style="color:#e8590c">●</span> Misiones / secretos</label><br><label><input type="checkbox" id="vN" checked> <span style="color:#2f9e44">■</span> Narcóticos</label><br><label><input type="checkbox" id="vE" checked> <span style="color:#e5002b">●</span> Portal Vice City</label> <button id="bEgg">Ir al inicio</button><br><small><b>Orden:</b> D·D·•·A·•·A·A·A·•·W·D·W</small><br><label><input type="checkbox" id="vV" checked> 🚗 Coches únicos</label><br><label><input type="checkbox" id="vH" checked> 🚁 Helicópteros</label><br><small>Anillo <span style="color:#2f9e44">verde</span>: sin vigilancia · <span style="color:#f59f00">ámbar</span>: baja · <span style="color:#e03131">rojo</span>: vigilado · <span style="color:#868e96">gris</span>: no confirmado</small><br><input id="q" type="search" placeholder="Buscar por nombre o categoría"><div id="res"></div><small>Borde amarillo = por confirmar<br>Arrastra para corregir</small><br><button id="bCopiar">Copiar coordenadas</button> <button id="bNuevo">+ Pin</button>`;
   d.querySelector('#vL').onchange=e=>e.target.checked?capa.L.addTo(map):map.removeLayer(capa.L);
   d.querySelector('#vJ').onchange=e=>e.target.checked?capa.J.addTo(map):map.removeLayer(capa.J);
   d.querySelector('#vM').onchange=e=>e.target.checked?capa.M.addTo(map):map.removeLayer(capa.M);
   d.querySelector('#vE').onchange=e=>e.target.checked?capa.E.addTo(map):map.removeLayer(capa.E);
   d.querySelector('#bEgg').onclick=()=>{map.fitBounds(L.latLngBounds(puntosRuta()).pad(0.12));};
+  d.querySelector('#vV').onchange=e=>e.target.checked?capa.V.addTo(map):map.removeLayer(capa.V);
   d.querySelector('#vH').onchange=e=>e.target.checked?capa.H.addTo(map):map.removeLayer(capa.H);
   d.querySelector('#vN').onchange=e=>e.target.checked?capa.N.addTo(map):map.removeLayer(capa.N);
   const q=d.querySelector('#q'),res=d.querySelector('#res');
@@ -89,8 +92,8 @@ ctl.onAdd=()=>{const d=L.DomUtil.create('div','panel');L.DomEvent.disableClickPr
       res.appendChild(r);});
     if(!res.children.length)res.textContent='Sin resultados';};
   d.querySelector('#bCopiar').onclick=()=>{const t=JSON.stringify(pines,null,1);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Coordenadas copiadas'),()=>prompt('Copia esto:',t));};
-  d.querySelector('#bNuevo').onclick=()=>{const c=map.project(map.getCenter(),ZN);const q=prompt('Categoría (L = Lucía, J = Jason, M = misión/secreto, N = narcóticos, E = portal, H = helicóptero)','L');if(!q)return;
-    pines.push({id:Date.now(),p:['J','M','N','E','H'].includes(q.toUpperCase())?q.toUpperCase():'L',n:'Nueva revista',x:Math.round(c.x),y:Math.round(c.y),dudosa:true});guardar();dibujar();};
+  d.querySelector('#bNuevo').onclick=()=>{const c=map.project(map.getCenter(),ZN);const q=prompt('Categoría (L = Lucía, J = Jason, M = misión/secreto, N = narcóticos, E = portal, H = helicóptero, V = coche)','L');if(!q)return;
+    pines.push({id:Date.now(),p:['J','M','N','E','H','V'].includes(q.toUpperCase())?q.toUpperCase():'L',n:'Nueva revista',x:Math.round(c.x),y:Math.round(c.y),dudosa:true});guardar();dibujar();};
   return d;};
 ctl.addTo(map);
 

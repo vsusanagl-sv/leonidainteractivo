@@ -111,9 +111,17 @@ const PINES_INICIALES=[
   "x": 6670,
   "y": 8382,
   "dudosa": true
- }
- ,{"id":15,"p":"M","n":"Misión de Belcebú / Satanás (Circles of Hell House, norte de Port Gellhorn, solo de noche)","x":3604,"y":5460,"dudosa":true,"v":2},
-{
+ },
+ {
+  "id": 15,
+  "p": "M",
+  "n": "Misión de Belcebú / Satanás (Circles of Hell House, norte de Port Gellhorn, solo de noche)",
+  "x": 3604,
+  "y": 5460,
+  "dudosa": true,
+  "v": 2
+ },
+ {
   "id": 16,
   "p": "N",
   "n": "Farm Fix Meth Lab (laboratorio de metanfetamina, Ambrosia)",
@@ -365,7 +373,7 @@ const PINES_INICIALES=[
   "dudosa": true,
   "v": 3
  },
-{
+ {
   "id": 100,
   "p": "E",
   "num": 0,
@@ -519,213 +527,257 @@ const PINES_INICIALES=[
   "dudosa": true,
   "v": 4
  },
-{
+ {
   "id": 200,
   "p": "H",
   "n": "Southwind Docks (Mariana)",
   "vig": "libre",
-  "info": "<b>Buckingham Maverick</b> y el hidroavión Dodo. Es el helicóptero más fácil y temprano. <b>Pista:</b> muelle de la costa de Southwind (Marques Hoppers): entra por la puerta y súbete. Sin vigilancia ni estrellas, según varias guías.",
+  "info": "<b>Buckingham Maverick</b> (y hidroavión Dodo cerca). <b>Pista:</b> helipad en el muelle de la costa de Southwind; entras por la puerta sin problema. <b>Confirmado por 4 fuentes</b> (GamesHorizon, GameTrek, KeenGamer, GameSpot): sin guardias ni estrellas. Ojo: unas guías lo llaman Marques Hoppers y otra Sherwin Boatworks; es el mismo muelle.",
   "x": 3757,
   "y": 14415,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 201,
   "p": "H",
   "n": "Mile Zero Air Station (base militar)",
   "vig": "vigilado",
-  "info": "Helicópteros militares (Buzzard armado) y el caza P-996 Lazer. <b>Cuidado:</b> es una base militar; las guías avisan que no todos los sitios son seguros para robar. <b>Suposición:</b> hay guardias y estrellas al entrar.",
+  "info": "<b>Buzzard militar</b> (también jets, tanques y APC). <b>MUY vigilada:</b> base militar con puestos de control; robar un vehículo sube rápido a 6 estrellas. <b>Confirmado por 6 fuentes</b> (Beebom, games.gg, KeenGamer, PC Gamer, iGeeks, Mobalytics). Truco de las guías: entrar por el salto acrobático del sureste, o volar desde Southwind con el Maverick.",
   "x": 3020,
   "y": 14233,
   "dudosa": false,
-  "v": 5
+  "v": 6
  },
  {
   "id": 202,
   "p": "H",
   "n": "Pista al sur de Port Gellhorn (Kelly)",
   "vig": "libre",
-  "info": "Avión y helicóptero cerca de Wild Hog Point. <b>Pista:</b> gran pista de aterrizaje en el mapa. Sin vigilancia.",
+  "info": "<b>Buzzard</b> en un helipad a la derecha del centro de la pista, cerca de Wild Hog Point. <b>Pista:</b> gran pista recta en el mapa. <b>Confirmado por 3 fuentes</b> (PowerPyx, GamesHorizon, GameTrek): pista sin vigilancia; PowerPyx la recomienda como mejor opción que los aeropuertos.",
   "x": 2914,
   "y": 6146,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 203,
   "p": "H",
   "n": "Norte de Ambrosia (Kelly)",
   "vig": "libre",
-  "info": "Un helicóptero al norte del pueblo. Sin vigilancia.",
+  "info": "Un helicóptero al norte de Ambrosia. <b>Confirmado por 3 fuentes</b> (PowerPyx, GameTrek, GTA-Xtreme): sin vigilancia reportada.",
   "x": 6545,
   "y": 5409,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 204,
   "p": "H",
   "n": "Lake Tallaloko (Lummox)",
   "vig": "incierto",
-  "info": "Helipad comunitario junto al lago. Las guías no dicen nada sobre vigilancia.",
+  "info": "Helipad comunitario junto al lago. <b>Solo 1 fuente</b> (GameTrek); no pude confirmarlo ni su vigilancia con otra. Trátalo como no verificado.",
   "x": 7493,
   "y": 3013,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 205,
   "p": "H",
   "n": "Río Moreau (Lummox)",
-  "vig": "incierto",
-  "info": "Buckingham Maverick de la unidad de guardabosques, en un helipad rodeado de caminos al noreste de Lummox. Vigilancia: no indicada.",
+  "vig": "vigilado",
+  "info": "<b>Base de guardabosques</b> (Buckingham Maverick del parque nacional): helipad rodeado de caminos. GamesHorizon lo describe como <b>más difícil que los demás</b>: hay guardabosques; si despegas rápido los pierdes. <b>1 fuente</b> con detalle (GTA-Xtreme confirma que existe un helicóptero cerca de Moreau).",
   "x": 6758,
   "y": 2091,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 206,
   "p": "H",
   "n": "Muelle de Hyde Island (agua)",
   "vig": "incierto",
-  "info": "<b>Sobre el agua:</b> helicóptero anfibio (Sea Sparrow) amarrado al muelle frente a la puerta de la isla. Una sola fuente; confírmalo.",
+  "info": "<b>Sobre el agua:</b> helicóptero anfibio (Sea Sparrow) amarrado al muelle frente a la puerta de la isla. <b>Solo 1 fuente</b> (nota de usuario en GTABase); no verificado. Para un anfibio confirmado, mira Flamingo Island.",
   "x": 6773,
   "y": 1722,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 207,
   "p": "H",
   "n": "Helipad privado al este de Hamlet",
   "vig": "libre",
-  "info": "Helicóptero desbloqueado, cerca de la casa de Jason (Key Lento). <b>Pista:</b> conduce al este de Hamlet y sigue el icono H.",
+  "info": "<b>Buckingham Swift</b> (más rápido que el Maverick), en un helipad entre dos carreteras al este de Hamlet. Entras por la puerta y subes. <b>Confirmado por 4 fuentes</b> (GamesHorizon, PowerPyx, GameTrek, games.gg): sin seguridad, helicóptero desbloqueado.",
   "x": 7191,
   "y": 11261,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 208,
   "p": "H",
   "n": "Techo del hospital (Rockridge)",
-  "vig": "incierto",
-  "info": "<b>En el techo:</b> sube por la <b>escalera</b>. Ojo: el helicóptero <b>no siempre aparece</b> y subir tarda. Las guías no dicen cuál hospital; esta es una suposición.",
+  "vig": "bajo",
+  "info": "<b>En el techo:</b> sube por la <b>escalera</b>; tarda un minuto y el helicóptero <b>no siempre aparece</b> (PowerPyx y GameTrek). Sin guardias reportados. <b>Suposición:</b> las guías no dicen cuál hospital (hay 3: cerca de Hamlet, Vice Beach y Vice City); esta posición es un candidato.",
   "x": 7985,
   "y": 8162,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 209,
   "p": "H",
   "n": "Helipad Downtown, Vice City",
-  "vig": "incierto",
-  "info": "<b>En el techo:</b> entra al lobby del rascacielos y toma el <b>ascensor</b> a la azotea. Busca el icono H al hacer zoom.",
+  "vig": "bajo",
+  "info": "Helipad en Downtown. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 8406,
   "y": 8753,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 210,
   "p": "H",
   "n": "Helipad en VCIA (edificio)",
   "vig": "incierto",
-  "info": "<b>En el techo</b> de un edificio del aeropuerto. Zona de mucha vigilancia en general; revisa antes de subir.",
+  "info": "<b>En el techo</b> de un edificio del aeropuerto (Game8). Sin datos de vigilancia para este helipad; ojo: robar jets en VCIA hace que lleguen cazas (PowerPyx), así que la zona es delicada.",
   "x": 6925,
   "y": 9262,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 211,
   "p": "H",
   "n": "Helipad Penmarch Isle",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> de un edificio de la isla. Entra por el lobby y usa el ascensor.",
+  "vig": "bajo",
+  "info": "Helipad en Penmarch Isle. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 9621,
   "y": 7134,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 212,
   "p": "H",
   "n": "Helipad Peacock Bay",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> de los edificios de Peacock Bay.",
+  "vig": "bajo",
+  "info": "Helipad en Peacock Bay. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 7935,
   "y": 10585,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 213,
   "p": "H",
   "n": "Helipad Washington Island",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> de un edificio de la zona de Washington Island.",
+  "vig": "bajo",
+  "info": "Helipad en Washington Island. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 10016,
   "y": 6990,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 214,
   "p": "H",
   "n": "Helipad al este de Washington Beach",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> de un edificio al este de la playa.",
+  "vig": "bajo",
+  "info": "Helipad en este de Washington Beach. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 10571,
   "y": 7210,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 215,
   "p": "H",
   "n": "Helipad frente al Y Hotel Fitness Club",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> del edificio de enfrente del gimnasio del Y Hotel, Washington Beach.",
+  "vig": "bajo",
+  "info": "Helipad en frente al Y Hotel Fitness Club. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 10366,
   "y": 7532,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 216,
   "p": "H",
   "n": "Helipad cerca del puente, Ocean Beach",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> de un edificio junto al puente.",
+  "vig": "bajo",
+  "info": "Helipad en cerca del puente de Ocean Beach. <b>En el techo:</b> entra al lobby del edificio y toma el <b>ascensor</b>; busca el icono H al hacer zoom. <b>4 fuentes</b> coinciden en el acceso y en que el helicóptero casi siempre aparece (PowerPyx, GameTrek, GameSpot, games.gg). Ninguna reporta guardias. <b>Suposición:</b> robarlo a la vista de testigos o cámaras puede darte estrellas. Ubicación concreta: Game8.",
   "x": 10381,
   "y": 8335,
   "dudosa": true,
-  "v": 5
+  "v": 6
  },
  {
   "id": 217,
   "p": "H",
   "n": "Azotea de hotel Acai Dreams (Ocean Beach)",
-  "vig": "incierto",
-  "info": "<b>En el techo</b> de un hotel/bar con terraza al sur de Ocean Beach. Acceso por la azotea.",
+  "vig": "bajo",
+  "info": "<b>En la azotea</b> de un hotel con bar de Ocean Beach. <b>Confirmado por 4 fuentes</b> (PowerPyx, GameTrek, Dotesports, Game8): acceso por la azotea; ninguna reporta guardias.",
   "x": 10483,
   "y": 9182,
   "dudosa": false,
-  "v": 5
+  "v": 6
  },
  {
   "id": 218,
   "p": "H",
   "n": "Cárcel estatal de Leonida (Kelly)",
   "vig": "vigilado",
-  "info": "Helipad dentro de la prisión: <b>fuertemente vigilada</b>, con torres de guardia. Solo si vas preparado.",
+  "info": "Helipad <b>dentro de la prisión</b> (Game8). <b>Suposición:</b> recinto vigilado con torres de guardia; ninguna guía detalla la seguridad. 1 fuente.",
   "x": 4677,
   "y": 7404,
   "dudosa": true,
-  "v": 5
+  "v": 6
+ },
+ {
+  "id": 219,
+  "p": "H",
+  "n": "Pista de Moreau (norte de Lummox)",
+  "vig": "libre",
+  "info": "<b>Buzzard militar</b> en una pista abandonada al norte; pasa gente de vez en cuando. <b>Confirmado por 3 fuentes</b> (GamesHorizon, PowerPyx \"extremo norte\", GameTrek): sin vigilancia. Posición aproximada.",
+  "x": 5785,
+  "y": 2270,
+  "dudosa": true,
+  "v": 6
+ },
+ {
+  "id": 220,
+  "p": "H",
+  "n": "Flamingo Island (anfibio y avión)",
+  "vig": "vigilado",
+  "info": "<b>Sea Sparrow</b> (anfibio militar), Maverick y Hidroavión Dodo: <b>sobre el agua</b>. <b>Las fuentes se contradicen:</b> GameTrek dice \"sin vigilancia\" y GamesHorizon avisa de que la seguridad te ve rápido; por prudencia, marcado como vigilado. Ubicación muy incierta: PowerPyx la sitúa al norte de Vice City y GamesHorizon al sureste de Leonard County.",
+  "x": 9317,
+  "y": 6777,
+  "dudosa": true,
+  "v": 6
+ },
+ {
+  "id": 300,
+  "p": "V",
+  "n": "Buckingham Bourbon Windsor (Sound4Sound Studio, Stockyard)",
+  "vig": "vigilado",
+  "info": "Donk perlado único (base: Windsor Drop). <b>Dónde:</b> estudio Sound4Sound, Stockyard (norte de Vice City): set de fotos en la zona noroeste del edificio; entra por la puerta grande de atrás. <b>Cuidado:</b> es una operación ilegal con guardias, espera pelea. Sin cerradura, sin alarma y sin tracker; se registra con Moses. <b>Confirmado por 5 fuentes</b> (Dexerto, Insider Gaming, allthings.how, Timesaver, Guslok). En el mismo sitio hay una caja fuerte.",
+  "x": 8529,
+  "y": 7315,
+  "dudosa": false,
+  "v": 7
+ },
+ {
+  "id": 301,
+  "p": "V",
+  "n": "Vapid Truth & Justice Caracara (June Warehouse, Port Gellhorn)",
+  "vig": "bajo",
+  "info": "Pickup 4x4 con bandera de EE. UU. rasgada; el mejor todoterreno del juego (agarre fuera de carretera 8,4). <b>Dónde:</b> operación ilegal June Warehouse, lado este de la propiedad, junto a US-9 y Glenwood Ave, bajo los árboles al lado de un quad. Sin cerradura ni tracker; registro $5.900. <b>Truco:</b> sal por la puerta lateral que tiene un hueco; la principal no se rompe. Hay guardias, pero se evitan. <b>Confirmado por 4 fuentes</b> (Vice, MetaForge, Timesaver, GTABoss). Dexerto lo sitúa en un garaje de Kolt & Associates, en Port Gellhorn: no coincide con el resto.",
+  "x": 3520,
+  "y": 5976,
+  "dudosa": false,
+  "v": 7
  }
 ];
